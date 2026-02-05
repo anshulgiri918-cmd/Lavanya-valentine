@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Lavanya 💗</title>
+<style>
+:root{
+ --pink:#ff7aa8; --pink-light:#ffe3ec; --pink-dark:#ff4f8b;
+}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ background:linear-gradient(135deg,var(--pink-light),#fff);
+ display:flex;align-items:center;justify-content:center;
+}
+.hearts-bg span{
+ position:fixed;bottom:-20px;font-size:18px;
+ animation:float 7s linear infinite;opacity:.6
+}
+@keyframes float{
+ from{transform:translateY(0) scale(1)}
+ to{transform:translateY(-110vh) scale(1.6);opacity:0}
+}
+.app{
+ width:min(420px,94vw);
+ background:#fff;border-radius:28px;
+ box-shadow:0 20px 60px rgba(255,79,139,.25);
+ overflow:hidden
+}
+header{
+ background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+ color:#fff;padding:22px;text-align:center;position:relative
+}
+header .teddy{position:absolute;right:14px;top:14px;font-size:28px}
+.screen{display:none;padding:22px;animation:fade .5s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:scale(.95)}to{opacity:1}}
+.card{
+ background:var(--pink-light);border-radius:22px;padding:18px;
+ text-align:center;box-shadow:0 10px 25px rgba(255,79,139,.18)
+}
+.btn{
+ border:none;border-radius:999px;padding:14px 22px;margin:10px;
+ background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+ color:white;font-weight:700;cursor:pointer;
+ box-shadow:0 8px 18px rgba(255,79,139,.35);
+ animation:pulse 2s infinite
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.btn.secondary{background:#fff;color:var(--pink-dark);animation:none}
+
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.gift{
+ background:#fff;border-radius:20px;padding:16px;text-align:center;
+ cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.1);
+ animation:wiggle 2s infinite
+}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{rotate:-3deg}75%{rotate:3deg}}
+
+.message{
+ background:#fff;border-radius:26px;padding:22px;
+ box-shadow:0 12px 30px rgba(255,79,139,.25);
+ text-align:center;line-height:1.6
+}
+
+.heart-frame{
+ width:240px;height:220px;margin:10px auto;
+ position:relative;transform:rotate(-45deg);
+ background:var(--pink-dark);border-radius:20px 20px 0 0
+}
+.heart-frame:before,.heart-frame:after{
+ content:'';position:absolute;width:240px;height:220px;
+ background:var(--pink-dark);border-radius:50%
+}
+.heart-frame:before{top:-120px}
+.heart-frame:after{left:120px}
+.heart-inner{
+ position:absolute;inset:14px;background:#fff;
+ display:flex;align-items:center;justify-content:center;
+ transform:rotate(45deg)
+}
+.heart-inner img{
+ max-width:100%;max-height:100%;
+ border-radius:16px;display:block
+}
+
+input{padding:14px;border-radius:14px;border:2px solid var(--pink);width:80%}
+</style>
+</head>
+
+<body>
+<div class="hearts-bg" id="hearts"></div>
+
+<audio id="bgm" loop>
+ <source src="./teri-ore.mp3" type="audio/mpeg">
+</audio>
+
+<div class="app">
+<header>
+ <div class="teddy">🧸</div>
+ <h1>For My Wife, Lavanya 💗</h1>
+ <p>A tiny pink world made with love</p>
+</header>
+
+<div id="lock" class="screen active">
+ <div class="card">
+  <h3>Enter the secret password 💖</h3>
+  <input id="pass" type="password"><br><br>
+  <button class="btn" onclick="unlock()">Unlock 💗</button>
+ </div>
+</div>
+
+<div id="home" class="screen">
+ <div class="card">
+  <h2>Will you be my Valentine?</h2>
+  <button class="btn" onclick="go('gifts')">Yes 💕</button>
+  <button class="btn secondary" onclick="go('always')">Always Yes 😄</button>
+ </div>
+</div>
+
+<div id="always" class="screen">
+ <div class="message">
+  <p><strong>acha ji aisa hai kya meri madam ji ❤️</strong></p>
+  <p>Chalo ab gifts dekho <b>Yes</b> dabake 💕</p>
+  <button class="btn" onclick="go('gifts')">Yes 💗</button>
+ </div>
+</div>
+
+<div id="gifts" class="screen">
+ <h3 style="text-align:center">Three Little Gifts for You 🎁</h3>
+ <div class="gifts">
+  <div class="gift" onclick="go('gift1')">🎁<br>Message</div>
+  <div class="gift" onclick="go('gift2')">💝<br>Our Pic</div>
+  <div class="gift" onclick="go('gift3')">🧸<br>Forever</div>
+ </div>
+</div>
+
+<div id="gift1" class="screen">
+ <div class="message">
+  dekho meri jaan , meri cutie meri jigar ki tukdi , I love you so so so so much and i always will love you meri ladaku viman meri cutie kahi ki 💕<br><br>
+  I am really happy to know you are my valentine for life and i will always make sure each valentine's day goes even and even better than last one I promise you that meri jaan , meri lavu ❤️
+  <br><br><button class="btn secondary" onclick="go('gifts')">← Back</button>
+ </div>
+</div>
+
+<div id="gift2" class="screen">
+ <h3 style="text-align:center">Us, in a Heart 💗</h3>
+ <div class="heart-frame">
+  <div class="heart-inner">
+   <img src="./our-photo.jpg">
+  </div>
+ </div>
+ <button class="btn secondary" onclick="go('gifts')">← Back</button>
+</div>
+
+<div id="gift3" class="screen">
+ <div class="message">
+  I wanna spend my whole life with you my pretty lavu 💕<br><br>
+  <strong>I always love you meri jaan</strong>
+  <br><br><button class="btn secondary" onclick="go('gifts')">← Back</button>
+ </div>
+</div>
+</div>
+
+<script>
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function unlock(){
+ if(pass.value==='120825'){
+  bgm.load();
+  bgm.play().catch(()=>{});
+  go('home');
+ }else alert('Wrong password 😝');
+}
+
+setInterval(()=>{
+ const h=document.createElement('span');
+ h.innerText='💗';
+ h.style.left=Math.random()*100+'vw';
+ h.style.animationDuration=6+Math.random()*4+'s';
+ hearts.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+},500);
+</script>
+</body>
+</html>
